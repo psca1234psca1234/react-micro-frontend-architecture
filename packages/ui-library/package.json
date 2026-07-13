@@ -1,0 +1,51 @@
+{
+  "name": "@abhishek/ui-library",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+
+  "_comment_what": "Shared UI component library built with Lit (Web Components) + a React bridge layer. Consumed by both canvas-app and editor-app.",
+
+  "_comment_why_lit": [
+    "WHY Lit (not just plain Custom Elements)?",
+    "1. Lit adds reactive properties, declarative templates (html``), and",
+    "   scoped styles on top of the native Custom Elements API.",
+    "2. It compiles to ~5KB — it's a thin wrapper, not a framework.",
+    "3. Plain Custom Elements require manual DOM manipulation for updates.",
+    "   Lit's reactive system handles DOM diffing automatically.",
+    "",
+    "WHY NOT build components directly in React?",
+    "Web Components are framework-agnostic. If you ever migrate from React",
+    "to Solid/Svelte/Vue, the UI library works unchanged. In senior interviews,",
+    "this is the 'platform-first' architectural argument that stands out.",
+    "",
+    "WHY NOT Stencil?",
+    "Stencil generates Web Components but adds a runtime and its own JSX.",
+    "Lit stays closer to the platform — less magic, more control."
+  ],
+
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+
+  "scripts": {
+    "build": "tsc --build",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+
+  "dependencies": {
+    "lit": "^3.3.0"
+  },
+
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+
+  "_comment_why_peerDep": "React is a peerDependency because the bridge layer USES React but should not BUNDLE its own copy. The consuming app provides React. If ui-library had React as a direct dependency, you'd get TWO React instances — and React hooks throw 'Invalid Hook Call' with multiple instances.",
+
+  "devDependencies": {
+    "@abhishek/typescript-config": "workspace:*",
+    "@types/react": "^19.2.17",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,25 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# WHAT: Defines which directories contain workspace packages.
+#
+# WHY pnpm workspaces (not npm workspaces)?
+#   1. Strict dependency isolation — pnpm uses a content-addressable store
+#      with hard links. Each package gets ONLY the deps it declares.
+#      npm/yarn hoist everything to root, causing "phantom dependencies"
+#      where a package accidentally imports a dep it never declared.
+#   2. Disk efficiency — shared deps are stored once on disk, symlinked in.
+#   3. Speed — parallel installs + hard links = 2-3x faster than npm.
+#
+# WHY NOT yarn?
+#   Yarn Berry (v4) with PnP is powerful but adds complexity (no node_modules,
+#   custom resolution). pnpm gives us strict isolation WITHOUT breaking
+#   the node_modules contract that all tools expect.
+#
+# WHY this structure (packages/* + apps/*)?
+#   - `packages/*` = shared libraries (consumed by multiple apps)
+#   - `apps/*`     = deployable applications (consume packages)
+#   This separation makes dependency direction explicit and prevents
+#   circular imports at the workspace level.
+# ──────────────────────────────────────────────────────────────────────────────
+packages:
+  - "packages/*"
+  - "apps/*"

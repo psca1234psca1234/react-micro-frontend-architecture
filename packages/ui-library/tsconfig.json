@@ -1,0 +1,41 @@
+{
+  // ─────────────────────────────────────────────────────────────────────────
+  // WHAT: TypeScript config for the UI library package.
+  //
+  // WHY does a "Web Component library" have React JSX settings?
+  //   The library has TWO layers:
+  //   1. Lit Web Components (pure TS, no JSX)
+  //   2. React bridge wrappers (TSX, needs JSX transform)
+  //   The bridge layer is part of the library's public API — consumers
+  //   shouldn't have to build their own wrappers.
+  //
+  // WHY `composite` + `declaration`?
+  //   This is a LIBRARY package consumed by other workspace packages.
+  //   `composite` enables incremental builds via project references.
+  //   `declaration` generates .d.ts files so consumers get type info.
+  // ─────────────────────────────────────────────────────────────────────────
+
+  "extends": "@abhishek/typescript-config/base.json",
+
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+
+    // React JSX transform for the bridge layer (.tsx files)
+    "jsx": "react-jsx",
+
+    // Lit decorator support
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+
+    // Library: emit .d.ts for consumers
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

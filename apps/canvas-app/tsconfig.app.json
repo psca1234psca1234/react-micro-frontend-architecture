@@ -1,0 +1,28 @@
+{
+  // ─────────────────────────────────────────────────────────────────────────
+  // WHAT: Compilation config for the canvas app source code.
+  //
+  // WHY `noEmit: true`?
+  //   This is an APPLICATION, not a library. Vite (via esbuild) handles
+  //   the actual JS transpilation and bundling. TypeScript is only used
+  //   for type-checking here. We don't need .d.ts or .js output from tsc.
+  //
+  // WHY NOT `composite: true`?
+  //   composite is for packages that OTHER packages reference.
+  //   Apps are leaf nodes in the dependency graph — nothing depends on them.
+  //   Adding composite would require emit, conflicting with noEmit.
+  // ─────────────────────────────────────────────────────────────────────────
+
+  "extends": "@abhishek/typescript-config/react.json",
+
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "noEmit": true,
+
+    // Allow extensionless imports — Vite resolves them
+    "allowImportingTsExtensions": true
+  },
+
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

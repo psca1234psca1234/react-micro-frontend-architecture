@@ -1,0 +1,38 @@
+{
+  // ─────────────────────────────────────────────────────────────────────────
+  // WHAT: TypeScript configuration for React applications.
+  //       Extends the strict base config and adds React-specific settings.
+  //
+  // WHY a separate react.json instead of putting jsx in base.json?
+  //   Not all packages use React. `packages/ui-library` uses Lit (vanilla
+  //   Web Components). If we put `jsx: "react-jsx"` in base.json, the
+  //   TypeScript compiler would expect React's JSX runtime in every package,
+  //   even ones that don't use React. Separation of concerns.
+  // ─────────────────────────────────────────────────────────────────────────
+
+  "$schema": "https://json.schemastore.org/tsconfig",
+
+  "extends": "./base.json",
+
+  "compilerOptions": {
+    // WHY `react-jsx` (not `react`)?
+    //   `react-jsx` uses the NEW JSX transform (React 17+). It does NOT
+    //   require `import React from 'react'` at the top of every file.
+    //   The old `react` mode injects `React.createElement()` calls, which
+    //   requires React to be in scope — a legacy pattern.
+    //
+    // WHY NOT `react-jsxdev`?
+    //   `react-jsxdev` adds extra debugging info (file name, line numbers)
+    //   to JSX elements. It's automatically used in development by Vite.
+    //   We set `react-jsx` here (production mode) and let the bundler
+    //   handle the dev/prod switch.
+    "jsx": "react-jsx",
+
+    // WHY these specific lib entries?
+    //   `ES2022` — matches our target, gives us at(), structuredClone, etc.
+    //   `DOM` — browser APIs (document, window, HTMLElement, etc.)
+    //   `DOM.Iterable` — NodeList.forEach, FormData iteration, etc.
+    //     Without this, `document.querySelectorAll('div').forEach(...)` errors.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  }
+}

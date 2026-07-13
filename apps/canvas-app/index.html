@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas App — Workflow Visualizer</title>
+    <meta name="description" content="High-performance node-based workflow visualizer built with React, Zustand, and TypeScript." />
+  </head>
+  <body>
+    <!--
+      ── ARCHITECTURAL NOTE ─────────────────────────────────────────────────
+      WHY a single #root div?
+        React takes ownership of this DOM node via createRoot(). Everything
+        inside it is managed by React's virtual DOM reconciler.
+
+      WHY NOT render to document.body directly?
+        1. Third-party scripts (analytics, chat widgets) inject elements into body.
+           If React owns body, it will fight with those scripts over DOM ownership.
+        2. A dedicated mount point gives you layout control — you can place
+           loading spinners, error boundaries, or noscript fallbacks outside React.
+
+      WHY NOT Shadow DOM for the entire app?
+        Shadow DOM isolates styles and DOM, which is great for components
+        (see ui-library), but for a full app it breaks global CSS resets,
+        accessibility tools, and browser dev tools inspection.
+      ────────────────────────────────────────────────────────────────────────
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+{
+  // ─────────────────────────────────────────────────────────────────────────
+  // WHAT: The strictest possible TypeScript configuration for a senior-level
+  //       codebase. Every package in the monorepo extends this.
+  //
+  // WHY these specific flags? Each one prevents a category of bugs that
+  //       would otherwise slip past code review and surface in production.
+  // ─────────────────────────────────────────────────────────────────────────
+
+  "$schema": "https://json.schemastore.org/tsconfig",
+
+  "compilerOptions": {
+    // ── Type Safety ──────────────────────────────────────────────────────
+    // WHY `strict: true`?
+    //   This is a META-FLAG that enables 8 individual strict checks:
+    //   strictNullChecks, strictFunctionTypes, strictBindCallApply,
+    //   strictPropertyInitialization, noImplicitAny, noImplicitThis,
+    //   alwaysStrict, useUnknownInCatchVariables.
+    //   Turning this off is a career-limiting move in a senior interview.
+    "strict": true,
+
+    // WHY `noUncheckedIndexedAccess`?
+    //   Without this, `obj[key]` returns `T` instead of `T | undefined`.
+    //   This is the #1 source of runtime crashes in TypeScript codebases.
+    //   Example: `const user = users[id]` — without this flag, TS assumes
+    //   `user` exists. With it, you're forced to handle the undefined case.
+    "noUncheckedIndexedAccess": true,
+
+    // WHY `exactOptionalPropertyTypes`?
+    //   Differentiates between `{ x?: string }` (property may be absent)
+    //   and `{ x: string | undefined }` (property exists but may be undefined).
+    //   These are semantically different in APIs and serialization.
+    "exactOptionalPropertyTypes": true,
+
+    // WHY `noImplicitReturns`?
+    //   Catches functions where some code paths return a value and others don't.
+    //   This is a common source of `undefined` bugs in complex branching logic.
+    "noImplicitReturns": true,
+
+    // WHY `noFallthroughCasesInSwitch`?
+    //   Prevents accidental fall-through in switch statements. Intentional
+    //   fall-through must be explicitly marked, making code self-documenting.
+    "noFallthroughCasesInSwitch": true,
+
+    // WHY `forceConsistentCasingInFileNames`?
+    //   macOS filesystem is case-insensitive by default. You can import
+    //   './MyFile' as './myfile' and it works locally but breaks on Linux CI.
+    //   This flag catches that mismatch at compile time.
+    "forceConsistentCasingInFileNames": true,
+
+    // WHY `noUnusedLocals` + `noUnusedParameters`?
+    //   Dead code is a maintenance burden and a signal of incomplete refactoring.
+    //   In interviews, leaving unused variables is an immediate red flag.
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    // ── Module Resolution ────────────────────────────────────────────────
+    // WHY `bundler` resolution?
+    //   We're using Vite (which uses esbuild/Rollup under the hood).
+    //   `bundler` mode tells TypeScript to resolve modules the way a modern
+    //   bundler does — supporting package.json `exports` field, extensionless
+    //   imports, and conditional exports.
+    //
+    // WHY NOT `node` or `node16`?
+    //   `node` is for CommonJS (legacy). `node16` enforces .js extensions in
+    //   imports which is correct for Node.js but annoying with Vite/bundlers.
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "target": "ES2022",
+
+    // WHY `verbatimModuleSyntax`?
+    //   Replaces the old `isolatedModules` + `esModuleInterop` combo.
+    //   Forces you to use `import type { X }` for type-only imports.
+    //   This makes tree-shaking more effective — the bundler can strip
+    //   type imports without even parsing them.
+    "verbatimModuleSyntax": true,
+
+    // ── Output ───────────────────────────────────────────────────────────
+    "sourceMap": true,
+
+    // WHY `skipLibCheck`?
+    //   Skips type-checking of .d.ts files from node_modules.
+    //   Some libraries ship broken type definitions. Without this flag,
+    //   YOUR build breaks because of THEIR bug. skipLibCheck is standard
+    //   practice in production monorepos.
+    "skipLibCheck": true,
+
+    // ── Interop ──────────────────────────────────────────────────────────
+    "resolveJsonModule": true
+  },
+
+  "exclude": ["node_modules", "dist"]
+}

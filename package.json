@@ -1,0 +1,31 @@
+{
+  "name": "@abhishek/monorepo",
+  "private": true,
+  "version": "0.0.0",
+
+  "_comment_why_private": "Root package is NEVER published to npm. It exists solely as the orchestration layer. Marking it private prevents accidental publishing.",
+
+  "_comment_why_scoped": "@abhishek/ scope groups all packages under your namespace. This prevents naming collisions on npm and makes cross-package imports self-documenting: import { Card } from '@abhishek/ui-library'",
+
+  "packageManager": "pnpm@11.10.0",
+
+  "_comment_why_packageManager_field": "This field is read by Corepack (ships with Node 16+). It ensures EVERY developer on the team uses the exact same pnpm version. Without this, 'works on my machine' bugs from version drift are inevitable in teams.",
+
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "type-check": "turbo type-check",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "clean": "turbo clean && rm -rf node_modules .turbo"
+  },
+
+  "_comment_why_turbo_scripts": "Root scripts delegate to Turborepo, which reads the dependency graph and runs tasks in topological order with maximum parallelism. 'pnpm build' at root builds ALL packages in the correct order.",
+
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  },
+
+  "_comment_why_ts_at_root": "TypeScript lives at root (not in each package) so every package shares the exact same compiler version. Version mismatches between packages cause subtle type incompatibilities that are nightmarish to debug."
+}

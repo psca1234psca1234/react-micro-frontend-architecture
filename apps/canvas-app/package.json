@@ -1,0 +1,52 @@
+{
+  "name": "@abhishek/canvas-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+
+  "_comment_what": "High-performance node-based workflow visualizer. Think: a miniature version of tools like n8n, Retool Workflows, or the Unreal Engine Blueprint editor.",
+
+  "_comment_why_zustand": [
+    "WHY Zustand (not Redux, not Jotai, not React Context)?",
+    "",
+    "vs Redux:",
+    "  Redux requires actions, reducers, middleware, and a Provider wrapper.",
+    "  Zustand is a single `create()` call. For a canvas with 60fps drag events,",
+    "  Redux's action dispatch overhead is measurable. Zustand updates state directly.",
+    "",
+    "vs Jotai/Recoil (atomic state):",
+    "  Atomic state managers work bottom-up — each atom is independent.",
+    "  A graph editor needs top-down state: 'give me ALL nodes and edges as a unit'.",
+    "  Zustand's single store with selector subscriptions fits this model perfectly.",
+    "",
+    "vs React Context:",
+    "  Context re-renders EVERY consumer when ANY part of the context changes.",
+    "  Zustand's `useStore(selector)` only re-renders when the SELECTED slice changes.",
+    "  On a canvas with 100 nodes, Context would re-render all 100 when you drag one.",
+    "  Zustand re-renders only the one being dragged."
+  ],
+
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --build && vite build",
+    "type-check": "tsc --noEmit",
+    "preview": "vite preview",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "zustand": "^5.0.5",
+    "@abhishek/ui-library": "workspace:*"
+  },
+
+  "devDependencies": {
+    "@abhishek/typescript-config": "workspace:*",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "^5.8.3",
+    "vite": "^8.1.1"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@abhishek/typescript-config",
+  "version": "0.0.0",
+  "private": true,
+
+  "_comment_what": "This package contains ZERO code. It only exports tsconfig JSON files that other packages extend. This pattern is called 'shared configuration as a package'.",
+
+  "_comment_why_separate_package": [
+    "WHY a dedicated package instead of a root tsconfig?",
+    "1. Each app/package extends from here with `extends: '@abhishek/typescript-config/react.json'`.",
+    "   pnpm resolves this through the workspace protocol — no fragile relative paths.",
+    "2. If you add a 4th or 5th app tomorrow, it gets the same strict rules automatically.",
+    "3. Upgrading TypeScript strictness is a ONE-FILE change that propagates everywhere.",
+    "",
+    "WHY NOT just copy tsconfig into each package?",
+    "Config drift. Within 2 weeks, one package has strictNullChecks=false because someone",
+    "was 'just testing something'. Now you have type-safety holes you can't find."
+  ],
+
+  "files": [
+    "base.json",
+    "react.json"
+  ]
+}

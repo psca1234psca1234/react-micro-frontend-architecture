@@ -1,0 +1,60 @@
+{
+  "name": "@abhishek/editor-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+
+  "_comment_what": "Block-based text editor built with Lexical, integrating the canvas workflow visualizer as an embedded block.",
+
+  "_comment_why_lexical": [
+    "WHY Lexical (not Slate, not ProseMirror, not TipTap)?",
+    "",
+    "vs Slate:",
+    "  Slate's data model is mutable and tightly coupled to React.",
+    "  Lexical uses an immutable EditorState + command pattern, making it",
+    "  framework-agnostic and easier to reason about in complex scenarios.",
+    "  Slate also has a history of breaking changes between versions.",
+    "",
+    "vs ProseMirror:",
+    "  ProseMirror is powerful but low-level — it's a toolkit, not a framework.",
+    "  Building a block editor with ProseMirror requires ~3x more code.",
+    "  Lexical provides block-level abstractions (DecoratorNode, ElementNode)",
+    "  out of the box.",
+    "",
+    "vs TipTap:",
+    "  TipTap wraps ProseMirror with a nicer API but adds vendor lock-in.",
+    "  Lexical is maintained by Meta, open-source, and designed for React.",
+    "",
+    "SENIOR INTERVIEW TIP:",
+    "  'We chose Lexical because its immutable state model + command pattern",
+    "  enables undo/redo, collaboration, and testing without framework coupling.",
+    "  The DecoratorNode API lets us embed arbitrary React components (like our",
+    "  canvas visualizer) as first-class editor blocks.'"
+  ],
+
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --build && vite build",
+    "type-check": "tsc --noEmit",
+    "preview": "vite preview",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "lexical": "^0.30.0",
+    "@lexical/react": "^0.30.0",
+    "@abhishek/ui-library": "workspace:*",
+    "@abhishek/canvas-app": "workspace:*"
+  },
+
+  "devDependencies": {
+    "@abhishek/typescript-config": "workspace:*",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "^5.8.3",
+    "vite": "^8.1.1"
+  }
+}

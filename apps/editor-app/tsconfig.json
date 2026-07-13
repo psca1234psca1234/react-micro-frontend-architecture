@@ -1,0 +1,11 @@
+{
+  // Solution-style tsconfig — references only, no compilation.
+  // See canvas-app/tsconfig.json for the architectural explanation.
+
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "../../packages/ui-library" },
+    { "path": "../canvas-app" }
+  ]
+}

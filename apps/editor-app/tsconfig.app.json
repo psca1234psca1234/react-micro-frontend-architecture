@@ -1,0 +1,12 @@
+{
+  "extends": "@abhishek/typescript-config/react.json",
+
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  },
+
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

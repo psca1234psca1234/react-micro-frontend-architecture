@@ -1,0 +1,24 @@
+{
+  // ─────────────────────────────────────────────────────────────────────────
+  // WHAT: Root tsconfig for the canvas app. This file is a "solution-style"
+  //       config that only defines references — no compilation settings.
+  //
+  // WHY a solution-style tsconfig?
+  //   In a monorepo, `tsc --build` needs a single entry point that lists
+  //   all project references. This file serves that purpose.
+  //   The actual compilation config lives in tsconfig.app.json.
+  //
+  // WHY separate tsconfig.app.json?
+  //   vite.config.ts lives at the project root (outside src/).
+  //   If we set rootDir: "src" in the same file that includes vite.config.ts,
+  //   TypeScript throws: "File is not under rootDir".
+  //   The solution: tsconfig.app.json handles src/ code, and this file
+  //   orchestrates references.
+  // ─────────────────────────────────────────────────────────────────────────
+
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "../../packages/ui-library" }
+  ]
+}

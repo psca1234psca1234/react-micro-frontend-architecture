@@ -1,0 +1,220 @@
+/* ── Design Tokens ───────────────────────────────────────────────────────── */
+:root {
+  /* Surface colors */
+  --color-bg-primary: #0f1117;
+  --color-bg-surface: #1a1b23;
+  --color-bg-elevated: #24252f;
+
+  /* Text colors */
+  --color-text-primary: #e4e4e7;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+
+  /* Accent */
+  --color-accent: #34d399;
+  --color-accent-hover: #10b981;
+
+  /* Borders */
+  --color-border: #2e303a;
+  --color-border-hover: #4b5563;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── App Shell ───────────────────────────────────────────────────────────── */
+#editor-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#editor-app header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+}
+
+#editor-app header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.header-badge {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+#editor-app main {
+  flex: 1;
+  background-color: var(--color-bg-subtle);
+  overflow-y: auto;
+  padding: 40px 20px;
+}
+
+/* ── Editor Layout ───────────────────────────────────────────────────────── */
+.document-page {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--color-bg);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+}
+
+.editor-toolbar {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  gap: 8px;
+  background: rgba(30, 31, 38, 0.4);
+  border-radius: 12px 12px 0 0;
+}
+
+.toolbar-btn {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.toolbar-btn:hover {
+  background: var(--color-border);
+  border-color: var(--color-accent);
+}
+
+.editor-inner {
+  position: relative;
+  flex: 1;
+  padding: 20px;
+}
+
+.editor-input {
+  min-height: 400px;
+  outline: none;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+.editor-placeholder {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.editor-paragraph {
+  margin-bottom: 1em;
+}
+
+/* ── Canvas Integration ──────────────────────────────────────────────────── */
+
+/*
+ * CLS PREVENTION
+ * The wrapper reserves exactly 600px of height.
+ * When React.lazy is resolving, this prevents the layout from jumping.
+ */
+.canvas-block-wrapper {
+  margin: 24px 0;
+  border-radius: 12px;
+  border: 1px solid var(--color-accent);
+  overflow: hidden;
+  position: relative;
+  /* Crucial for CLS prevention */
+  min-height: 600px;
+  background: var(--color-bg-surface);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.canvas-app-mount-point {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas-skeleton {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
