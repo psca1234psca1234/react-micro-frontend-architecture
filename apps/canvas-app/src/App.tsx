@@ -7,6 +7,9 @@ import { useEffect } from 'react';
 import { Canvas } from './components/Canvas/Canvas.tsx';
 import { useCanvasStore } from './store/canvasStore.ts';
 import type { TriggerNode, ActionNode } from './types/graph.types.ts';
+import { AuthHeader } from './components/Auth/AuthHeader.tsx';
+import { useAuth } from './auth/AuthProvider.tsx';
+import { LandingPage } from './components/Landing/LandingPage.tsx';
 
 /**
  * Seed data for demonstration.
@@ -47,6 +50,8 @@ const DEMO_ACTION_2: ActionNode = {
 };
 
 export function App(): React.JSX.Element {
+  const { isAuthenticated, isLoading } = useAuth();
+  
   const addNode = useCanvasStore((s) => s.addNode);
   const connectNodes = useCanvasStore((s) => s.connectNodes);
   const nodeIds = useCanvasStore((s) => s.nodeIds);
@@ -61,22 +66,37 @@ export function App(): React.JSX.Element {
    *   Prevents re-seeding on StrictMode double-render and HMR.
    */
   useEffect(() => {
-    if (nodeIds.length > 0) return;
+    if (!isAuthenticated || nodeIds.length > 0) return;
 
     addNode(DEMO_TRIGGER);
     addNode(DEMO_ACTION_1);
     addNode(DEMO_ACTION_2);
     connectNodes(DEMO_TRIGGER.id, DEMO_ACTION_1.id);
     connectNodes(DEMO_TRIGGER.id, DEMO_ACTION_2.id);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, nodeIds.length, addNode, connectNodes]);
+
+  if (isLoading) {
+    return (
+      <div style={{ display: 'flex', height: '100%', justifyContent: 'center', alignItems: 'center' }}>
+        <p style={{ color: 'var(--color-text-secondary)' }}>Loading application...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <LandingPage />;
+  }
 
   return (
     <div id="canvas-app">
-      <header>
-        <h1>Canvas — Workflow Visualizer</h1>
-        <span className="header-badge">
-          {nodeIds.length} nodes
-        </span>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <h1>Canvas — Workflow Visualizer</h1>
+          <span className="header-badge">
+            {nodeIds.length} nodes
+          </span>
+        </div>
+        <AuthHeader />
       </header>
       <main>
         <Canvas />
