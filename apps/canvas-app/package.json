@@ -3,9 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-
   "_comment_what": "High-performance node-based workflow visualizer. Think: a miniature version of tools like n8n, Retool Workflows, or the Unreal Engine Blueprint editor.",
-
   "_comment_why_zustand": [
     "WHY Zustand (not Redux, not Jotai, not React Context)?",
     "",
@@ -25,7 +23,6 @@
     "  On a canvas with 100 nodes, Context would re-render all 100 when you drag one.",
     "  Zustand re-renders only the one being dragged."
   ],
-
   "scripts": {
     "dev": "vite",
     "build": "tsc --build && vite build",
@@ -33,19 +30,20 @@
     "preview": "vite preview",
     "clean": "rm -rf dist *.tsbuildinfo"
   },
-
   "dependencies": {
+    "@abhishek/ui-library": "workspace:*",
+    "@auth0/auth0-react": "^2.21.0",
+    "@supabase/supabase-js": "^2.110.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "zustand": "^5.0.5",
-    "@abhishek/ui-library": "workspace:*"
+    "zustand": "^5.0.5"
   },
-
   "devDependencies": {
     "@abhishek/typescript-config": "workspace:*",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
+    "puppeteer": "^25.3.0",
     "typescript": "^5.8.3",
     "vite": "^8.1.1"
   }
