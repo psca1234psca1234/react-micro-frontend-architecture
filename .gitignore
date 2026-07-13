@@ -57,3 +57,12 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Environment variables
+# WHY: Contains sensitive credentials (like Auth0 Client IDs, Supabase Keys, etc)
+# that must never be committed to source control.
+# ──────────────────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
